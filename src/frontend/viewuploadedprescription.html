@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Details - HealthMind AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --color-teal: #5EDAD9;
+            --color-teal-dark: #4FD1C5;
+            --color-teal-darker: #38B2AC;
+            --color-bg-main: #F9FAFB;
+            --color-white: #FFFFFF;
+            --color-text-primary: #1F2937;
+            --color-text-secondary: #6B7280;
+            --color-border: #E5E7EB;
+            --color-border-strong: #D1D5DB;
+            --shadow-sm: 0 10px 30px -20px rgba(15, 23, 42, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-main);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--color-text-primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--color-teal);
+            font-size: 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(94, 218, 217, 0.16);
+            color: var(--color-text-primary);
+        }
+
+        .nav-item.active {
+            background-color: var(--color-teal);
+            color: white;
+        }
+
+        .nav-item i {
+            font-size: 0.875rem;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.6fr);
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .icon-badge {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(94, 218, 217, 0.16);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--color-teal-darker);
+        }
+
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .document-image {
+            padding: 1.5rem;
+            border-radius: 14px;
+            background: rgba(249, 250, 251, 0.6);
+            border: 1px dashed var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 360px;
+        }
+
+        .document-image img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--color-border-strong);
+            display: none;
+        }
+
+        .document-placeholder {
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            color: var(--color-text-secondary);
+            display: none;
+        }
+
+        .document-placeholder h4 {
+            font-size: 0.9rem;
+            letter-spacing: 0.32em;
+            font-weight: 600;
+            color: var(--color-teal-darker);
+            margin-bottom: 1rem;
+        }
+
+        .document-placeholder p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(107, 114, 128, 0.85);
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            color: var(--color-text-primary);
+        }
+
+        .doctor-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+        }
+
+        .doctor-avatar {
+            width: 88px;
+            height: 88px;
+            background: linear-gradient(135deg, var(--color-teal), var(--color-teal-darker));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+
+        .doctor-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .verified-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--color-teal-darker);
+        }
+
+        .doctor-specialty {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .doctor-meta {
+            width: 100%;
+            text-align: left;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .doctor-meta p {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .doctor-meta strong {
+            color: var(--color-text-primary);
+        }
+
+        .report-text {
+            font-size: 0.95rem;
+            color: rgba(31, 41, 55, 0.9);
+            line-height: 1.7;
+        }
+
+        .medications-list,
+        .therapy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .medication-item,
+        .therapy-item {
+            padding: 1rem;
+            background-color: rgba(94, 218, 217, 0.08);
+            border-radius: 10px;
+            border-left: 4px solid var(--color-teal);
+        }
+
+        .medication-item h5,
+        .therapy-item h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .dosage,
+        .duration {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .therapy-item ul {
+            list-style: none;
+            margin-top: 0.5rem;
+            padding-left: 0;
+        }
+
+        .therapy-item li {
+            font-size: 0.85rem;
+            color: var(--color-text-primary);
+            padding: 0.35rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .therapy-item li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-teal);
+            font-weight: bold;
+        }
+
+        .action-section {
+            display: flex;
+            justify-content: center;
+        }
+
+        .save-button {
+            background-color: var(--color-teal);
+            color: white;
+            border: none;
+            padding: 0.9rem 3rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 30px -15px rgba(94, 218, 217, 0.9);
+        }
+
+        .save-button:hover {
+            background-color: var(--color-teal-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 38px -18px rgba(94, 218, 217, 0.9);
+        }
+
+        .save-button:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .document-image {
+                min-height: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .main-container {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 540px) {
+            header {
+                padding: 1rem;
+            }
+
+            nav {
+                gap: 0.35rem;
+            }
+
+            .nav-item {
+                padding: 0.45rem 0.75rem;
+            }
+
+            .document-image {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="frontpage.html" class="logo">
+            <i class="fas fa-brain"></i>
+            <span>HealthMind AI</span>
+        </a>
+        <nav>
+            <a href="frontpage.html" class="nav-item">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="index.html" class="nav-item active">
+                <i class="fa-solid fa-upload"></i>
+                <span>Upload</span>
+            </a>
+            <a href="ai-chat.html" class="nav-item">
+                <i class="fa-solid fa-comments"></i>
+                <span>AI Chat</span>
+            </a>
+            <a href="medical records.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+            <a href="diet.html" class="nav-item">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Diet &amp; Risk</span>
+            </a>
+            <a href="saved-diet-plans.html" class="nav-item">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Saved Diet Plans</span>
+            </a>
+            <a href="medicine-reminder.html" class="nav-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Reminders</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">Prescription Details</h1>
+            <p class="page-subtitle">Review the prescription and insights extracted with OCR + RAG. All data below is populated from the latest upload.</p>
+        </div>
+
+        <div class="content-grid">
+            <section class="left-column">
+                <article class="info-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <h3>Original Document</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="document-image">
+                            <img id="prescriptionImage" alt="Prescription Document">
+                            <div class="document-placeholder" id="prescriptionImagePlaceholder">
+                                <h4>PRESCRIPTION</h4>
+                                <p id="placeholderContent">Prescription preview not available. Content summary will appear here.</p>
+                                <span id="placeholderSignature">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <i class="fa-solid fa-file-alt"></i>
+                        </div>
+                        <h3>Report Summary</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="report-text" id="reportSummary">No summary available.</p>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+                        <h3>Extracted Information</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Patient</span>
+                                <span class="info-value" id="patientName">Unknown</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Prescription Date</span>
+                                <span class="info-value" id="prescriptionDate">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Primary Medication</span>
+                                <span class="info-value" id="primaryMedication">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Dosage</span>
+                                <span class="info-value" id="medicationDosage">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Duration</span>
+                                <span class="info-value" id="medicationDuration">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Instructions</span>
+                                <span class="info-value" id="medicationInstructions">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Prescriber</span>
+                                <span class="info-value" id="prescriberName">Unknown Doctor</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <i class="fa-solid fa-prescription-bottle-medical"></i>
+                        </div>
+                        <h3>Medications &amp; Therapies</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="medications-list" id="medicationsList">
+                            <p class="info-value" style="color: var(--color-text-secondary);">No medication information available.</p>
+                        </div>
+                        <div class="therapy-list" id="therapyList" style="margin-top: 1.25rem; display: none;"></div>
+                    </div>
+                </article>
+            </section>
+
+            <aside class="right-column">
+                <article class="info-card">
+                    <div class="card-header">
+                        <div class="icon-badge">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h3>Doctor Overview</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="doctor-info">
+                            <div class="doctor-avatar" id="doctorAvatar">DR</div>
+                            <div class="doctor-name" id="doctorName">
+                                Unknown Doctor
+                                <svg class="verified-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <p class="doctor-specialty" id="doctorSpecialty">Specialty</p>
+                            <div class="doctor-meta">
+                                <p><strong>Hospital:</strong> <span id="doctorHospital">Unknown</span></p>
+                                <p><strong>License No:</strong> <span id="doctorLicense">—</span></p>
+                                <p><strong>Experience:</strong> <span id="doctorExperience">—</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="action-section">
+                    <button class="save-button" id="saveButton">Save Report →</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+
+        const STORAGE_KEY = 'currentPrescriptionAnalysis';
+
+        async function saveRecord() {
+            if (!window.__analysisData) {
+                alert('No prescription data available to save.');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5000/prescriptions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(window.__analysisData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (!data?.success) {
+                    throw new Error('Failed to save prescription.');
+                }
+
+                alert('Prescription saved successfully!');
+            } catch (error) {
+                console.error('Failed to save prescription:', error);
+                alert('Failed to save prescription. Please try again.');
+            }
+        }
+
+        function renderMedications(medicines, metadata) {
+            const listEl = document.getElementById('medicationsList');
+            const therapyEl = document.getElementById('therapyList');
+
+            listEl.innerHTML = '';
+            therapyEl.innerHTML = '';
+            therapyEl.style.display = 'none';
+
+            if (!medicines.length) {
+                listEl.innerHTML = '<p class="info-value" style="color: var(--color-text-secondary);">No medication information available.</p>';
+            } else {
+                medicines.forEach((med, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'medication-item';
+                    item.innerHTML = `
+                        <h5>${med.name || `Medication ${index + 1}`}</h5>
+                        ${med.dosage ? `<p class="dosage"><strong>Dosage:</strong> ${med.dosage}</p>` : ''}
+                        ${med.frequency ? `<p class="duration">Frequency: ${med.frequency}</p>` : ''}
+                        ${med.duration ? `<p class="duration">Duration: ${med.duration}</p>` : ''}
+                    `;
+                    listEl.appendChild(item);
+                });
+            }
+
+            const therapySources = [
+                metadata.therapies,
+                metadata.additional_therapies,
+                metadata.recommendations,
+                metadata.advice,
+                metadata.additional_treatments
+            ]
+                .filter(Array.isArray)
+                .flat();
+
+            if (therapySources && therapySources.length) {
+                therapyEl.style.display = 'flex';
+                const wrapper = document.createElement('div');
+                wrapper.className = 'therapy-item';
+                wrapper.innerHTML = '<h5>Therapies & Recommendations</h5>';
+                const list = document.createElement('ul');
+                therapySources.forEach(entry => {
+                    if (!entry) return;
+                    const li = document.createElement('li');
+                    li.textContent = typeof entry === 'string' ? entry : JSON.stringify(entry);
+                    list.appendChild(li);
+                });
+                wrapper.appendChild(list);
+                therapyEl.appendChild(wrapper);
+            }
+        }
+
+        function populateDetails(record) {
+            const metadata = record.metadata || {};
+            const summary = record.summary || {};
+
+            const patientName = metadata.patient_name || metadata.patient || 'Unknown';
+            document.getElementById('patientName').textContent = patientName;
+
+            const medicines = Array.isArray(metadata.medicines) ? metadata.medicines : [];
+            renderMedications(medicines, metadata);
+
+            const primary = medicines[0] || {};
+            document.getElementById('primaryMedication').textContent = primary.name || '—';
+            document.getElementById('medicationDosage').textContent = primary.dosage || metadata.dosage || '—';
+            document.getElementById('medicationDuration').textContent = primary.duration || metadata.duration || '—';
+            document.getElementById('medicationInstructions').textContent = primary.instructions || metadata.instructions || '—';
+
+            document.getElementById('prescriptionDate').textContent = metadata.date || metadata.follow_up_date || '—';
+
+            const doctorName = summary.doctor || metadata.doctor_name || 'Unknown Doctor';
+            const doctorEl = document.getElementById('doctorName');
+            const doctorSvg = doctorEl.querySelector('svg');
+            doctorEl.textContent = doctorName;
+            doctorEl.appendChild(doctorSvg);
+
+            document.getElementById('prescriberName').textContent = doctorName;
+            document.getElementById('doctorSpecialty').textContent = summary.specialty || metadata.specialty || 'Specialty';
+            document.getElementById('doctorHospital').textContent = summary.hospital || metadata.hospital || 'Unknown';
+            document.getElementById('doctorLicense').textContent = metadata.doctor_license || '—';
+            document.getElementById('doctorExperience').textContent = metadata.doctor_experience || '—';
+
+            const initials = doctorName
+                .split(' ')
+                .filter(Boolean)
+                .map(part => part[0].toUpperCase())
+                .slice(0, 2)
+                .join('') || 'DR';
+            document.getElementById('doctorAvatar').textContent = initials;
+
+            const summaryText = record.page_content || metadata.summary || metadata.diagnosis || 'No summary available.';
+            document.getElementById('reportSummary').textContent = summaryText;
+
+            const image = document.getElementById('prescriptionImage');
+            const placeholder = document.getElementById('prescriptionImagePlaceholder');
+
+            if (record.cloudinaryUrl) {
+                image.src = record.cloudinaryUrl;
+                image.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else if (record.original) {
+                image.src = record.original;
+                image.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else {
+                image.style.display = 'none';
+                placeholder.style.display = 'block';
+                document.getElementById('placeholderContent').textContent = summaryText;
+                document.getElementById('placeholderSignature').textContent = doctorName;
+            }
+        }
+
+        function loadAnalysis() {
+            try {
+                const stored = sessionStorage.getItem(STORAGE_KEY);
+                if (!stored) {
+                    alert('No analysis data found. Redirecting to the upload page.');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                const record = JSON.parse(stored);
+                window.__analysisData = {
+                    hospital: record.hospital,
+                    doctor: record.doctor,
+                    specialty: record.specialty,
+                    summary: record.summary,
+                    metadata: record.metadata,
+                    page_content: record.page_content,
+                    cloudinaryUrl: record.cloudinaryUrl,
+                    sourceFileName: record.sourceFileName,
+                    pineconeRecordId: record.pineconeRecordId || null
+                };
+
+                populateDetails(record);
+            } catch (error) {
+                console.error('Failed to load analysis data:', error);
+                alert('Unable to load prescription details.');
+                window.location.href = 'index.html';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('saveButton').addEventListener('click', saveRecord);
+            loadAnalysis();
+        });
+    </script>
+</body>
+</html>

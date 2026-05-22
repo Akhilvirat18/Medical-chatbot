@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminders - HealthMind AI</title>
+    <link rel="stylesheet" href="medicine-styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">Medicine Reminders</h1>
+                <p class="header-subtitle">Never miss a dose with smart notifications</p>
+            </div>
+            <button class="btn-primary" onclick="openModal()" aria-label="Add new reminder">
+                <span class="btn-icon">+</span> Add Reminder
+            </button>
+        </header>
+
+        <!-- Active Reminders Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <div class="card-header-text">
+                    <h2 class="card-title">Active Reminders</h2>
+                    <p class="card-subtitle">Your scheduled medicine and health checks</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="remindersList" class="reminders-list">
+                    <!-- Reminders will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Calendar View Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">📅</div>
+                <div class="card-header-text">
+                    <h2 class="card-title">Upcoming This Week</h2>
+                    <p class="card-subtitle">Calendar view of scheduled reminders</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Scheduled Reminders</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendarBody">
+                        <!-- Calendar will be dynamically generated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bottom Grid: Notification Settings & Quick Stats -->
+        <div class="bottom-grid">
+            <!-- Notification Settings Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🔔</div>
+                    <div class="card-header-text">
+                        <h2 class="card-title">Notification Settings</h2>
+                        <p class="card-subtitle">Configure reminder preferences</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Push Notifications</div>
+                                <div class="setting-description">Send mobile notifications</div>
+                            </div>
+                            <div class="toggle-switch active" id="pushToggle" onclick="toggleNotificationSetting('push', this)" role="switch" aria-checked="true"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Email Reminders</div>
+                                <div class="setting-description">Send email notifications</div>
+                            </div>
+                            <div class="toggle-switch" id="emailToggle" onclick="toggleNotificationSetting('email', this)" role="switch" aria-checked="false"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">SMS Alerts</div>
+                                <div class="setting-description">Send text message reminders</div>
+                            </div>
+                            <div class="toggle-switch" id="smsToggle" onclick="toggleNotificationSetting('sms', this)" role="switch" aria-checked="false"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <div class="card-header-text">
+                        <h2 class="card-title">Quick Stats</h2>
+                        <p class="card-subtitle">Reminder tracking</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <div class="stat-label">Total Reminders</div>
+                            <div class="stat-value" id="totalReminders">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Active Today</div>
+                            <div class="stat-value" id="activeToday">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Completed This Week</div>
+                            <div class="stat-value" id="completedWeek">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Reminder Modal -->
+    <div class="modal" id="addReminderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <h2 class="modal-title" id="modalTitle">Add New Reminder</h2>
+            <form onsubmit="addReminder(event)" id="reminderForm">
+                <div class="form-group">
+                    <label for="medicineName" class="form-label">Medicine Name</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        id="medicineName" 
+                        placeholder="e.g., Aspirin 100mg" 
+                        required 
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="medicineTime" class="form-label">Time</label>
+                    <input 
+                        type="time" 
+                        class="form-control" 
+                        id="medicineTime" 
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="medicineFrequency" class="form-label">Frequency</label>
+                    <select class="form-control" id="medicineFrequency" required>
+                        <option value="">Select frequency</option>
+                        <option value="Daily">Daily</option>
+                        <option value="Every 2 days">Every 2 days</option>
+                        <option value="Every 3 days">Every 3 days</option>
+                        <option value="Every week">Every week</option>
+                        <option value="Custom">Custom</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Reminder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="auth.js"></script>
+    <script src="medicine-script.js"></script>
+
+</body>
+</html>

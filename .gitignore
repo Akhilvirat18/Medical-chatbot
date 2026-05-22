@@ -1,0 +1,39 @@
+# Environment variables
+.env
+
+# Node modules
+node_modules/
+
+# Build folders
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+temp/
+.tmp/
+
+# Coverage
+coverage/
+
+# Cache
+.cache/
+
+# Next.js / React
+.next/
+out/
+
+# Python
+__pycache__/
+*.pyc

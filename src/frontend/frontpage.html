@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthMind AI Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+            background-color: #f9fafb;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2dd4bf;
+        }
+
+        .logo i {
+            background: #2dd4bf;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #6b7280;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-item.active {
+            background-color: #e6fcf9;
+            color: #2dd4bf;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f3f4f6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #f0fdfa;
+            padding: 4rem 4rem;
+            text-align: left;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background Elements */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(45, 212, 191, 0.15) 2px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 60% 80%, rgba(45, 212, 191, 0.08) 3px, transparent 3px);
+            background-size: 200px 200px, 150px 150px, 300px 300px;
+            animation: floatUp 20s linear infinite;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '+ ♥ ⚕ + ♥ ⚕ + ♥ ⚕ + ♥ ⚕ + ♥ ⚕ + ♥ ⚕ + ♥ ⚕ + ♥ ⚕';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            color: rgba(45, 212, 191, 0.15);
+            font-size: 1.5rem;
+            line-height: 4;
+            letter-spacing: 2rem;
+            word-spacing: 1rem;
+            animation: drift 25s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* DNA Helix Animation */
+        .hero .dna-helix {
+            position: absolute;
+            width: 100px;
+            height: 200px;
+            top: 10%;
+            right: 10%;
+            z-index: 1;
+            opacity: 0.1;
+            animation: rotate 15s linear infinite;
+        }
+
+        .hero .dna-helix::before,
+        .hero .dna-helix::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #2dd4bf;
+            border-radius: 50%;
+            animation: helixMove 3s ease-in-out infinite alternate;
+        }
+
+        .hero .dna-helix::before {
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .hero .dna-helix::after {
+            right: 0;
+            animation-delay: 1.5s;
+        }
+
+        /* Floating Medical Icons */
+        .hero .medical-icon {
+            position: absolute;
+            color: rgba(45, 212, 191, 0.2);
+            animation: floatUpSlow 30s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero .medical-icon:nth-child(1) {
+            left: 5%;
+            top: 90%;
+            font-size: 1.2rem;
+            animation-delay: -5s;
+        }
+
+        .hero .medical-icon:nth-child(2) {
+            left: 85%;
+            top: 95%;
+            font-size: 1rem;
+            animation-delay: -15s;
+        }
+
+        .hero .medical-icon:nth-child(3) {
+            left: 70%;
+            top: 85%;
+            font-size: 1.5rem;
+            animation-delay: -25s;
+        }
+
+        /* Heartbeat Wave */
+        .hero .heartbeat {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            width: 200px;
+            height: 2px;
+            background: rgba(45, 212, 191, 0.15);
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .hero .heartbeat::before {
+            content: '';
+            position: absolute;
+            left: 20%;
+            top: -5px;
+            width: 10px;
+            height: 12px;
+            background: rgba(45, 212, 191, 0.2);
+            animation: beat 2s ease-in-out infinite;
+        }
+
+        /* Ensure hero content is above animations */
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Animation Keyframes */
+        @keyframes floatUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(-100%);
+            }
+        }
+
+        @keyframes drift {
+            0%, 100% {
+                transform: translateX(-50px) translateY(0);
+            }
+            50% {
+                transform: translateX(50px) translateY(-20px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes helixMove {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-20px) scale(1.2);
+            }
+        }
+
+        @keyframes floatUpSlow {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scaleX(1);
+                opacity: 0.15;
+            }
+            50% {
+                transform: scaleX(1.1);
+                opacity: 0.25;
+            }
+        }
+
+        @keyframes beat {
+            0%, 100% {
+                transform: scaleY(1);
+            }
+            50% {
+                transform: scaleY(2);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #374151;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 0 2rem 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #2dd4bf;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0d9488;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #374151;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f9fafb;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 4rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-icon {
+            background-color: #2dd4bf;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        .card-description {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .card-detail {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .card-button {
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .card-button:hover {
+            background-color: #e5e7eb;
+        }
+
+        /* Quick Stats Card */
+        .stats-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .stats-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .stats-list li:last-child {
+            border-bottom: none;
+        }
+
+        .stats-list li span:last-child {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 2rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-item {
+                font-size: 0.875rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .hero {
+                padding: 2rem 2rem;
+                text-align: left;
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            main {
+                padding: 2rem 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-item span {
+                display: none;
+            }
+
+            .nav-item {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>HealthMind AI</span>
+        </div>
+        <nav>
+            <a href="frontpage.html" class="nav-item active">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-upload"></i>
+                <span>Upload</span>
+            </a>
+            <a href="ai-chat.html" class="nav-item">
+                <i class="fa-solid fa-comments"></i>
+                <span>AI Chat</span>
+            </a>
+            <a href="medical records.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </a>
+            <a href="diet.html" class="nav-item">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Diet &amp; Risk</span>
+            </a>
+            <a href="medicine-reminder.html" class="nav-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Reminders</span>
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <!-- Animated background elements -->
+        <div class="dna-helix"></div>
+        <div class="medical-icon">⚕</div>
+        <div class="medical-icon">♥</div>
+        <div class="medical-icon">+</div>
+        <div class="heartbeat"></div>
+        
+        <!-- Hero content -->
+        <h1>Your AI Health Companion</h1>
+        <p>Understand prescriptions, analyze reports, get personalized diet plans, and track your health with AI-powered insights.</p>
+        <div class="hero-buttons">
+            <a href="index.html" class="btn-primary">Upload Document</a>
+            <a href="ai-chat.html" class="btn-secondary">Ask AI</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="dashboard-grid">
+            <!-- Card 1: Prescriptions & Reports -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+                <h3>Prescriptions &amp; Reports</h3>
+                <p class="card-description">Upload and understand your medical documents</p>
+                <p class="card-detail">Upload prescriptions, lab reports, or scans. AI will extract and explain everything.</p>
+                <a href="index.html" class="card-button">Upload New →</a>
+            </div>
+
+            <!-- Card 2: AI Health Companion -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <h3>AI Health Companion</h3>
+                <p class="card-description">Ask anything about your health</p>
+                <p class="card-detail">Get instant answers about medicines, conditions, and treatments.</p>
+                <a href="ai-chat.html" class="card-button">Start Chat →</a>
+            </div>
+
+            <!-- Card 3: Health Trends -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3>Health Trends</h3>
+                <p class="card-description">Track your health metrics</p>
+                <p class="card-detail">View graphs and insights from your uploaded reports.</p>
+                <a href="#" class="card-button">View Trends →</a>
+            </div>
+
+            <!-- Card 4: Diet & Risk Insights -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-apple-whole"></i>
+                </div>
+                <h3>Diet &amp; Risk Insights</h3>
+                <p class="card-description">Personalized wellness plans</p>
+                <p class="card-detail">Get AI-powered diet plans and disease risk predictions.</p>
+                <a href="diet.html" class="card-button">View Insights →</a>
+            </div>
+
+            <!-- Card 5: Reminders -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <h3>Reminders</h3>
+                <p class="card-description">Never miss a dose</p>
+                <p class="card-detail">Set medicine and appointment reminders with smart notifications.</p>
+                <a href="#" class="card-button">Manage Reminders →</a>
+            </div>
+
+            <!-- Card 6: Quick Stats -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3>Quick Stats</h3>
+                <p class="card-description">Your health at a glance</p>
+                <ul class="stats-list">
+                    <li><span>Documents Uploaded:</span> <span id="documentsUploaded">0</span></li>
+                    <li><span>AI Consultations:</span> <span id="aiConsultations">0</span></li>
+                    <li><span>Active Reminders:</span> <span id="activeReminders">0</span></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const resp = await fetch('/prescriptions');
+                if (resp.ok) {
+                    const data = await resp.json();
+                    const count = Array.isArray(data?.prescriptions) ? data.prescriptions.length : 0;
+                    const el = document.getElementById('documentsUploaded');
+                    if (el) el.textContent = String(count);
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
